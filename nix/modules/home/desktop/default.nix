@@ -53,6 +53,7 @@ let
       libnotify
       lm_sensors
       # logseq
+      marktext # markdown viewer
       meld
       # mongodb-compass
       # net-tools
@@ -73,6 +74,7 @@ let
       wl-color-picker
       yubioath-flutter
       yubikey-manager
+      zathura # pdf/document viewer
     ]
     ++ [ pkgs-unstable.bitwarden-desktop ]; # bitwarden from 26.05 had an outdated electron
 in

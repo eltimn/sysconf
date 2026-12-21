@@ -21,6 +21,45 @@ in
         mgr = {
           sort_dir_first = true;
         };
+        opener = {
+          markdown = [
+            {
+              run = ''marktext "$@"'';
+              orphan = true;
+              desc = "Open with MarkText";
+            }
+          ];
+          pdf = [
+            {
+              run = ''zathura "$@"'';
+              orphan = true;
+              desc = "Open with Zathura";
+            }
+          ];
+          zed = [
+            {
+              run = ''zeditor "$@"'';
+              orphan = true;
+              desc = "Open with Zed";
+            }
+          ];
+        };
+        open = {
+          prepend_rules = [
+            {
+              url = "*.pdf";
+              use = "pdf";
+            }
+            {
+              url = "*.md";
+              use = "markdown";
+            }
+            {
+              url = "*.md";
+              use = "zed";
+            }
+          ];
+        };
       };
 
       plugins = {
