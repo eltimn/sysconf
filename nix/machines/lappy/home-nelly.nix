@@ -56,6 +56,11 @@
 
   # Enable sysconf modules
   sysconf = {
+    desktop = {
+      cosmic.primaryMonitor = null; # so the panel and dock appear on all connected displays. The shared default targets HDMI-A-1, which can leave the laptop without a panel when undocked.
+      rofi.enableClipboardHistory = true; # so COSMIC’s configured Ctrl+Alt+H shortcut can launch rofi-cliphist.
+    };
+
     programs = {
       claude.enable = true;
       nodejs.enable = true;

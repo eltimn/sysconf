@@ -11,7 +11,7 @@ in
 
   sysconf = {
     settings.hostRole = "desktop";
-    settings.desktopEnvironment = "gnome";
+    settings.desktopEnvironment = "cosmic";
     users.nelly = {
       enable = true;
       hashedPasswordFile = config.sops.secrets."users/nelly/password".path;
