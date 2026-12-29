@@ -23,7 +23,7 @@ variable "do_access_token" {
 variable "do_custom_image_name" {
   description = "Name of the Digital Ocean custom image"
   type        = string
-  default     = "nixos-26.05-v1"
+  default     = "nixos-26.11-v1"
 }
 
 variable "region" {

@@ -38,7 +38,6 @@ in
 
     # GNOME Package Exclusions
     environment.gnome.excludePackages = with pkgs; [
-      gnome-photos
       gnome-tour
       cheese
       gnome-music

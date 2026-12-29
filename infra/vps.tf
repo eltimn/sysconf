@@ -4,7 +4,7 @@ locals {
 }
 
 resource "digitalocean_droplet" "vps1" {
-  image    = digitalocean_custom_image.nixos-26-05-v1.id
+  image    = digitalocean_custom_image.nixos-26-11-v1.id
   name     = "vps1"
   region   = var.region
   size     = "s-1vcpu-1gb"
