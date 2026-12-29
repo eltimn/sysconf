@@ -11,6 +11,19 @@ let
   cosmicLib = config.lib.cosmic;
   mkRaw = cosmicLib.mkRON "raw";
 
+  toggleTheme = pkgs.writeShellScript "toggle-cosmic-theme" ''
+    set -e
+    exec 9>"$XDG_RUNTIME_DIR/cosmic-theme-toggle.lock"
+    ${lib.getExe' pkgs.util-linux "flock"} 9
+
+    case "$(get-theme-mode)" in
+      dark) is_dark=false ;;
+      light) is_dark=true ;;
+      *) exit 1 ;;
+    esac
+    exec ${lib.getExe pkgs.cosmic-ext-ctl} write --component com.system76.CosmicTheme.Mode --entry is_dark "$is_dark"
+  '';
+
   # Build output config based on primaryMonitor setting
   outputConfig =
     if cfg.primaryMonitor == null then
@@ -114,9 +127,16 @@ in
           };
           description = cosmicLib.mkRON "optional" "Clipboard manager";
         }
+        {
+          key = "Super+G";
+          action = cosmicLib.mkRON "enum" {
+            variant = "Spawn";
+            value = [ "${toggleTheme}" ];
+          };
+          description = cosmicLib.mkRON "optional" "Toggle theme mode";
+        }
       ];
 
-      # Theme mode configuration (auto-switch DISABLED in favor of custom systemd timer)
       configFile."com.system76.CosmicTheme.Mode" = {
         version = 1;
         entries = {
@@ -148,41 +168,5 @@ in
     home.packages = with pkgs; [
       cosmic-reader
     ];
-
-    # Systemd timers for custom theme scheduling (08:00 Light / 20:00 Dark)
-    # TODO: use `cosmic-settings set com.system76.CosmicTheme.Mode is_dark true`
-    systemd.user = {
-      services.cosmic-theme-dark = {
-        Unit.Description = "Switch COSMIC to Dark Mode";
-        Service = {
-          Type = "oneshot";
-          ExecStart = "${pkgs.bash}/bin/bash -c 'echo true > %h/.config/cosmic/com.system76.CosmicTheme.Mode/v1/is_dark'";
-        };
-      };
-      timers.cosmic-theme-dark = {
-        Unit.Description = "Timer for COSMIC Dark Mode";
-        Timer = {
-          OnCalendar = "20:00";
-          Persistent = true;
-        };
-        Install.WantedBy = [ "timers.target" ];
-      };
-
-      services.cosmic-theme-light = {
-        Unit.Description = "Switch COSMIC to Light Mode";
-        Service = {
-          Type = "oneshot";
-          ExecStart = "${pkgs.bash}/bin/bash -c 'echo false > %h/.config/cosmic/com.system76.CosmicTheme.Mode/v1/is_dark'";
-        };
-      };
-      timers.cosmic-theme-light = {
-        Unit.Description = "Timer for COSMIC Light Mode";
-        Timer = {
-          OnCalendar = "08:00";
-          Persistent = true;
-        };
-        Install.WantedBy = [ "timers.target" ];
-      };
-    };
   };
 }
