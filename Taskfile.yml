@@ -168,6 +168,13 @@ tasks:
       - task: boot
         vars: { MACHINE: ruca }
 
+  boot-lappy:
+    desc: Build the flake and set for next boot.
+    deps: [build-lappy]
+    cmds:
+      - task: boot
+        vars: { MACHINE: lappy }
+
   deploy:
     desc: Deploy configuration to remote host
     cmds:
