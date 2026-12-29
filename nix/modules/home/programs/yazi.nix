@@ -22,14 +22,14 @@ in
           sort_dir_first = true;
         };
         opener = {
-          markdown = [
+          marktext = [
             {
               run = ''marktext "$@"'';
               orphan = true;
               desc = "Open with MarkText";
             }
           ];
-          pdf = [
+          zathura = [
             {
               run = ''zathura "$@"'';
               orphan = true;
@@ -46,17 +46,21 @@ in
         };
         open = {
           prepend_rules = [
+            # Preserve the VFS download rule
+            {
+              mime = "vfs/{absent,stale}";
+              use = "download";
+            }
             {
               url = "*.pdf";
-              use = "pdf";
+              use = "zathura";
             }
             {
               url = "*.md";
-              use = "markdown";
-            }
-            {
-              url = "*.md";
-              use = "zed";
+              use = [
+                "marktext"
+                "zed"
+              ];
             }
           ];
         };

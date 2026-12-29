@@ -90,6 +90,10 @@ in
       wants = [ "searxng-env-key.service" ];
     };
 
+    # Ensure Redis is running before searx starts, since the unit's
+    # ReadWritePaths references the Redis socket path.
+    systemd.services.searx.requires = [ "redis-searx.service" ];
+
     services.caddy.virtualHosts = {
       "search.${settings.homeDomain}".extraConfig = ''
         reverse_proxy http://127.0.0.1:${toString cfg.port}

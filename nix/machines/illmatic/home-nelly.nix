@@ -27,9 +27,7 @@
       backup = {
         enable = true;
         backupPaths = [
-          "/mnt/backup/archives-enc"
           "/mnt/backup/ruca/nelly/sysconf"
-          "/mnt/backup/services-enc"
           "/mnt/files"
           "/mnt/music"
           "/mnt/pictures"

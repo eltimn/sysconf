@@ -46,7 +46,7 @@ let
       ffmpeg
       filen-desktop
       firefox
-      gimp2
+      gimp
       # git-worktree-runner
       google-chrome
       # libnss3-tools
@@ -63,7 +63,7 @@ let
       nurl
       obsidian
       # sqlitebrowser
-      sqlitestudio
+      letos
       # vivaldi
       # vivaldi-ffmpeg-codecs
       vhs

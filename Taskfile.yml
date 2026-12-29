@@ -7,7 +7,7 @@ vars:
     sh: if [ -e /etc/NIXOS ]; then echo "sudo nixos-rebuild"; else echo "home-manager"; fi
   NIX_BUILD_CMD:
     sh: if [ -e /etc/NIXOS ]; then echo "nixos-rebuild"; else echo "home-manager"; fi
-  DO_IMAGE_NAME: nixos-26.05-v1
+  DO_IMAGE_NAME: nixos-26.11-v1
 
 tasks:
   echo:
@@ -159,7 +159,7 @@ tasks:
         - name: MACHINE
           enum: [ruca, lappy]
     cmds:
-      - "sudo nixos-rebuild boot --flake .#{{.MACHINE}}"
+      - "sudo nixos-rebuild boot --flake .#{{.MACHINE}} --debug"
 
   boot-ruca:
     desc: Build the flake and set for next boot.

@@ -36,32 +36,24 @@ in
       enable = true;
       backups = {
         main = {
-          location = {
-            sourceDirectories = cfg.backupPaths;
+          location.excludeHomeManagerSymlinks = true;
+          settings = {
+            source_directories = cfg.backupPaths;
             repositories = [
-              cfg.repo
+              { path = cfg.repo; }
             ];
-            excludeHomeManagerSymlinks = true;
-            extraConfig = {
-              exclude_caches = true;
-              exclude_patterns = [
-                "/home/*/.cache"
-                ".nix-profile"
-                "node_modules"
-              ];
-            };
-          };
-          storage = {
-            encryptionPasscommand = "${pkgs.coreutils-full}/bin/cat ${cfg.passwordPath}";
-            extraConfig = {
-              compression = "auto,zstd";
-              archive_name_format = "{hostname}-{now:%Y-%m-%d-%H%M%S}";
-            };
-          };
-          retention = {
-            keepDaily = 7;
-            keepWeekly = 4;
-            keepMonthly = 6;
+            exclude_caches = true;
+            exclude_patterns = [
+              "/home/*/.cache"
+              ".nix-profile"
+              "node_modules"
+            ];
+            encryption_passcommand = "${pkgs.coreutils-full}/bin/cat ${cfg.passwordPath}";
+            compression = "auto,zstd";
+            archive_name_format = "{hostname}-{now:%Y-%m-%d-%H%M%S}";
+            keep_daily = 7;
+            keep_weekly = 4;
+            keep_monthly = 6;
           };
         };
       };
