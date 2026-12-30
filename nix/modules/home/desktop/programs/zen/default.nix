@@ -9,6 +9,18 @@
 let
   cfg = config.sysconf.programs.zen-browser;
 
+  pinnedExtensions = with pkgs.firefox-addons; [
+    bitwarden
+    floccus
+    tranquility-1
+  ];
+
+  menuExtensions = with pkgs.firefox-addons; [
+    privacy-badger
+    pwas-for-firefox
+    # video-downloadhelper
+  ];
+
   syncZenThemeScript = pkgs.writeShellScriptBin "sync-zen-theme" ''
     # This script will run when darkman detects a theme change and will update the zen-browser theme accordingly.
     THEME_MODE="$1"
@@ -109,17 +121,11 @@ in
       profiles.${cfg.profileName} = {
         search = import ./search.nix { inherit pkgs; };
 
-        extensions.packages =
-          with pkgs.firefox-addons;
-          [
-            bitwarden
-            floccus
-            privacy-badger
-            pwas-for-firefox
-            tranquility-1
-            # video-downloadhelper
-          ]
-          ++ cfg.extensions;
+        extensions.packages = pinnedExtensions ++ menuExtensions ++ cfg.extensions;
+        extensionButtons = {
+          "nav-bar" = map (addon: addon.addonId) pinnedExtensions;
+          "unified-extensions-area" = map (addon: addon.addonId) menuExtensions;
+        };
 
         settings = {
           # Basic settings
@@ -127,8 +133,12 @@ in
           "browser.shell.checkDefaultBrowser" = false;
           "browser.startup.homepage" = "about:blank";
           "browser.tabs.warnOnClose" = false;
+          "browser.toolbars.bookmarks.visibility" = "always";
           "sidebar.verticalTabs" = true;
           "widget.gtk.libadwaita-colors.enabled" = false;
+          "zen.tabs.show-newtab-vertical" = false;
+          "zen.theme.hide-unified-extensions-button" = false;
+          "zen.view.sidebar-expanded" = true;
           "zen.view.use-single-toolbar" = false;
           "browser.newtabpage.activity-stream.showSponsored" = false;
           "browser.newtabpage.activity-stream.showSponsoredTopSites" = false;
